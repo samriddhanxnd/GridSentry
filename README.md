@@ -1,6 +1,46 @@
-# Samarium: Cascading Infrastructure Failure & Intelligent Crew Dispatcher
+# GridSentry : Cascading Infrastructure Failure & Intelligent Crew Dispatcher
 
-Simulation on fictional data. Not a real-world engineering prediction.
+**Live site: https://samarium-roan.vercel.app**
+
+GridSentry simulates how one infrastructure failure cascades through the power, water and communications network of a fictional port city, predicts what fails next and when, and ranks which repair crew to send first. All data is fictional. The predictions come from a simple rule-based model and are **not** real-world engineering predictions.
+
+> The site is hosted on Vercel and talks to a separate backend. If the backend has been idle it may take up to a minute to wake up, so the first load can show "Could not load the simulation". Wait a moment and reload.
+
+## What it does
+- **Dependency graph** of 12 facilities (substations, pumps, telecom, hospital, emergency centre) with live status colours.
+- **Failure simulation**: fail any node, scrub a 12 hour timeline, and see which dependents fail, when, and with what risk score.
+- **Restore and reset**: repair a failure, extend a backup supply, or reset to a clean city or a preset scenario.
+- **Crew dispatcher**: ranks repair targets with an explainable priority score, matches crews by skill, travel time and availability, and lets you assign or reassign crews.
+- **AI assistant** (Amazon Bedrock, optional): incident explanations, crew briefings and an "Ask GridSentry" chat. The AI only explains what the engine computed. It never changes predictions or crew rankings, and a deterministic fallback is used when Bedrock is unavailable.
+- **Incident history** that survives resets, and a separate simulation per visitor in the deployed site.
+
+## Tech stack
+| Part | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Vite 7, Tailwind CSS v4, React Flow, Recharts |
+| Backend | Python 3.13, FastAPI, Pydantic v2, NetworkX, Uvicorn |
+| Storage | Local JSON files (default) or Amazon DynamoDB |
+| AI | Amazon Bedrock (Nova 2 Lite) with a built-in fallback |
+| Hosting options | Vercel + Render (no AWS needed), or AWS: Amplify, Lambda, API Gateway, DynamoDB, CloudWatch |
+
+## Deployment
+| Piece | Where | Notes |
+|---|---|---|
+| Website | Vercel: https://samarium-roan.vercel.app | root `frontend`, build `npm run build:production`, output `dist` |
+| Backend API | Render (Docker, root `backend`) | health check `/health` |
+
+Environment variables:
+
+| Where | Variable | Value |
+|---|---|---|
+| Vercel | `VITE_API_BASE_URL` | the backend URL, `https`, no trailing slash |
+| Vercel | `VITE_POLL_MS` | optional, for example `5000` |
+| Render | `SAMARIUM_ENV` | `production` |
+| Render | `SAMARIUM_STORAGE` | `local` (or `dynamodb` on AWS) |
+| Render | `SAMARIUM_CORS_ORIGINS` | `https://samarium-roan.vercel.app` (exact, no trailing slash) |
+| Render | `BEDROCK_MODEL_ID` | leave unset to use the built-in fallback AI |
+
+No secrets belong in the frontend. Every `VITE_*` value is public. After deploying, check the API with `python3 scripts/verify_deployment.py <backend-url> --origin https://samarium-roan.vercel.app`. The full variable list and the AWS route are in [docs/PRODUCTION.md](docs/PRODUCTION.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Run it
 You need two terminals.
@@ -17,7 +57,7 @@ uvicorn app.main:app --reload      # http://localhost:8000/docs
 **Terminal 2: frontend** (Node 20.19+ or 22.12+)
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev                        # http://localhost:5173
 ```
 
@@ -126,6 +166,7 @@ frontend/src/           React dashboard; src/data/source.ts is the API client
 - [x] Intelligent crew dispatcher with explainable prioritization
 - [x] Bedrock incident explanations, crew briefings and Ask GridSentry chat
 - [x] DynamoDB repository, Lambda handler, SAM template, Amplify config, CloudWatch (tested locally against DynamoDB emulators, not yet deployed to a real AWS account)
+- [x] Website deployed on Vercel; backend on Render
 
 
 ## AI features (Amazon Bedrock)
