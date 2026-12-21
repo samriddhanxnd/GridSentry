@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@custom-variant coarse (@media (pointer: coarse));
+
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Surfaces: three steps of depth, darkest at the back. */
+  --color-canvas: #070c16;
+  --color-panel: #0e1626;
+  --color-raised: #16223a;
+  --color-line: #23324d;
+  --color-line-soft: #1a2740;
+  --color-ink: #e8eef8;
+  --color-muted: #94a5c0;
+  --color-accent: #5b9dff;
+  /* Status colours carry one meaning each, everywhere. */
+  --color-ok: #2fbf71;
+  --color-watch: #f2cc3d;
+  --color-imminent: #fb8b32;
+  --color-down: #f75d64;
+  --color-repair: #4c8dff;
+  --shadow-panel: 0 10px 28px -18px #000;
+  --ease-out: cubic-bezier(.22, .8, .3, 1);
+}
+
+body { @apply bg-canvas font-sans text-ink antialiased; color-scheme: dark;
+  background-image: radial-gradient(1200px 500px at 70% -10%, #11213f66, transparent 70%); background-attachment: fixed; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+h1, h2, h3 { letter-spacing: -.005em; }
+.label { @apply text-[11px] font-medium tracking-wide text-muted; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- motion (all of it is switched off by "Reduce motion" or the OS setting) ---------- */
+.pulse-ring { animation: pulse-ring 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pulse-ring { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(2); } }
+
+/* A node that has just failed flashes once as it turns red. */
+@keyframes fail-flash { 0% { box-shadow: 0 0 0 0 #f75d64cc; } 60% { box-shadow: 0 0 0 14px #f75d6400; } 100% { box-shadow: 0 0 0 0 #f75d6400; } }
+.node-failed-now { animation: fail-flash 1.1s var(--ease-out) 1; }
+/* Critical nodes breathe a warning ring. Slow and only on this one state. */
+@keyframes warn-pulse { 0%, 100% { box-shadow: 0 0 0 0 #fb8b3266, 0 0 18px #fb8b3233; } 50% { box-shadow: 0 0 0 7px #fb8b3200, 0 0 26px #fb8b3255; } }
+.node-critical { animation: warn-pulse 2.4s ease-in-out infinite; }
+.infra-node { transition: border-color .6s var(--ease-out), background-color .6s var(--ease-out), box-shadow .6s var(--ease-out), opacity .3s; }
+.infra-node .health-fill { transition: width .6s var(--ease-out), background-color .6s var(--ease-out); }
+
+@keyframes slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.toast-in { animation: slide-in .28s var(--ease-out) 1; }
+@keyframes drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.toast-timer { transform-origin: left; animation: drain 7s linear 1 forwards; }
+@keyframes pop { 0% { transform: scale(.9); opacity: .4; } 60% { transform: scale(1.06); } 100% { transform: none; opacity: 1; } }
+.status-pop { animation: pop .35s var(--ease-out) 1; }
+@keyframes row-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.row-in { animation: row-in .25s var(--ease-out) 1; }
+.bar-fill { transition: width .5s var(--ease-out), background-color .4s; }
+
+.react-flow { --xy-background-color: transparent; --xy-edge-label-background-color: #0e1626; --xy-edge-label-color: #c5d2e6; --xy-attribution-background-color: transparent; }
+.react-flow__edge path { transition: stroke .5s, stroke-width .3s, opacity .3s; }
+.react-flow__edge.edge-cascading path, .react-flow__edge.edge-broken path { filter: drop-shadow(0 0 3px currentColor); }
+.react-flow__node { transition: opacity .3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring, .node-critical, .node-failed-now, .toast-in, .toast-timer, .status-pop, .row-in { animation: none !important; }
+  .react-flow__edge.animated path { animation: none; }
+  .infra-node, .infra-node .health-fill, .bar-fill { transition: none; }
+}
+.no-motion .pulse-ring, .no-motion .node-critical, .no-motion .node-failed-now, .no-motion .toast-in, .no-motion .toast-timer, .no-motion .status-pop, .no-motion .row-in { animation: none !important; }
+.no-motion .react-flow__edge.animated path { animation: none; }
+.no-motion .infra-node, .no-motion .infra-node .health-fill, .no-motion .bar-fill { transition: none; }

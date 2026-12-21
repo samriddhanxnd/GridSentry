@@ -1,0 +1,22 @@
+# Copy to samconfig.toml (git-ignored) and edit. No secrets belong in this file.
+version = 0.1
+
+[default.global.parameters]
+stack_name = "gridsentry-prod"
+
+[default.build.parameters]
+cached = true
+parallel = true
+
+[default.deploy.parameters]
+region = "ap-south-1"
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = true
+parameter_overrides = [
+  "AppName=gridsentry",
+  "Stage=prod",
+  "CorsOrigins=https://main.REPLACE_ME.amplifyapp.com",
+  "BedrockModelId=global.amazon.nova-2-lite-v1:0",
+  "AlarmEmail=",
+]

@@ -1,0 +1,6 @@
+# Runtime: what the Lambda function needs.
+fastapi>=0.115,<1
+pydantic>=2.7,<3
+networkx>=3.2,<4
+mangum>=0.19,<1
+boto3>=1.39,<2

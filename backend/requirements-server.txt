@@ -1,0 +1,2 @@
+# Only for hosting the API as a server (Docker, App Runner, a VM). Lambda does not need it. Install after requirements.txt.
+uvicorn>=0.30,<1

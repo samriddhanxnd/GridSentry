@@ -1,0 +1,378 @@
+{
+ "city": "Port Meridian (fictional)",
+ "nodes": [
+  {
+   "id": "sub_a",
+   "name": "Substation A",
+   "type": "substation",
+   "population_served": 86000,
+   "criticality": 8,
+   "repair_min": 150,
+   "repair_skill": "electrical",
+   "x": 2,
+   "y": 9,
+   "location": "Northgate, Sector 2",
+   "backup_duration_min": {},
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "sub_b",
+   "name": "Substation B",
+   "type": "substation",
+   "population_served": 79000,
+   "criticality": 9,
+   "repair_min": 140,
+   "repair_skill": "electrical",
+   "x": 10,
+   "y": 3,
+   "location": "Eastfield, Sector 7",
+   "backup_duration_min": {},
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "pump_4",
+   "name": "Water Pump 4",
+   "type": "water_pump",
+   "population_served": 52000,
+   "criticality": 7,
+   "repair_min": 60,
+   "repair_skill": "water",
+   "x": 4,
+   "y": 7,
+   "location": "Canal Road",
+   "backup_duration_min": {
+    "power": 90
+   },
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "pump_5",
+   "name": "Water Pump 5",
+   "type": "water_pump",
+   "population_served": 47000,
+   "criticality": 6,
+   "repair_min": 70,
+   "repair_skill": "water",
+   "x": 8,
+   "y": 5,
+   "location": "Orchard Lane",
+   "backup_duration_min": {
+    "power": 30
+   },
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "wtp",
+   "name": "Water Treatment Plant",
+   "type": "treatment_plant",
+   "population_served": 120000,
+   "criticality": 9,
+   "repair_min": 210,
+   "repair_skill": "water",
+   "x": 5,
+   "y": 5,
+   "location": "Cedar Reservoir",
+   "backup_duration_min": {
+    "water": 90
+   },
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "tower_a",
+   "name": "Cell Tower A",
+   "type": "mobile_tower",
+   "population_served": 67000,
+   "criticality": 5,
+   "repair_min": 80,
+   "repair_skill": "telecom",
+   "x": 3,
+   "y": 10,
+   "location": "Skyline Ridge",
+   "backup_duration_min": {
+    "power": 120
+   },
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "tower_b",
+   "name": "Cell Tower B",
+   "type": "mobile_tower",
+   "population_served": 49000,
+   "criticality": 4,
+   "repair_min": 65,
+   "repair_skill": "telecom",
+   "x": 6,
+   "y": 10,
+   "location": "Observatory Hill",
+   "backup_duration_min": {
+    "power": 90
+   },
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "hosp_a",
+   "name": "Hospital A",
+   "type": "hospital",
+   "population_served": 95000,
+   "criticality": 10,
+   "repair_min": 180,
+   "repair_skill": "facility",
+   "x": 8,
+   "y": 2,
+   "location": "Meridian Avenue",
+   "backup_duration_min": {
+    "power": 240,
+    "water": 120
+   },
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "hosp_b",
+   "name": "Hospital B",
+   "type": "hospital",
+   "population_served": 58000,
+   "criticality": 9,
+   "repair_min": 160,
+   "repair_skill": "facility",
+   "x": 11,
+   "y": 6,
+   "location": "St. Aster Road",
+   "backup_duration_min": {
+    "water": 120,
+    "digital": 60
+   },
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "erc",
+   "name": "Emergency Response Center",
+   "type": "emergency_service",
+   "population_served": 210000,
+   "criticality": 10,
+   "repair_min": 90,
+   "repair_skill": "facility",
+   "x": 6,
+   "y": 8,
+   "location": "Civic Square",
+   "backup_duration_min": {
+    "comms": 45
+   },
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "traffic",
+   "name": "Traffic Control Center",
+   "type": "traffic_control",
+   "population_served": 140000,
+   "criticality": 6,
+   "repair_min": 75,
+   "repair_skill": "electrical",
+   "x": 1,
+   "y": 6,
+   "location": "Ring Road Junction",
+   "backup_duration_min": {
+    "power": 45
+   },
+   "failure_threshold": 0.75
+  },
+  {
+   "id": "data_center",
+   "name": "Data Center",
+   "type": "data_center",
+   "population_served": 73000,
+   "criticality": 8,
+   "repair_min": 120,
+   "repair_skill": "telecom",
+   "x": 10,
+   "y": 8,
+   "location": "Tech Park East",
+   "backup_duration_min": {
+    "power": 180
+   },
+   "failure_threshold": 0.75
+  }
+ ],
+ "edges": [
+  {
+   "source": "sub_a",
+   "destination": "pump_4",
+   "dependency_type": "power",
+   "strength": 1.0
+  },
+  {
+   "source": "sub_b",
+   "destination": "pump_5",
+   "dependency_type": "power",
+   "strength": 1.0
+  },
+  {
+   "source": "pump_4",
+   "destination": "wtp",
+   "dependency_type": "water",
+   "strength": 1.0,
+   "redundancy_group": "wtp:water"
+  },
+  {
+   "source": "pump_5",
+   "destination": "wtp",
+   "dependency_type": "water",
+   "strength": 1.0,
+   "redundancy_group": "wtp:water"
+  },
+  {
+   "source": "sub_a",
+   "destination": "tower_a",
+   "dependency_type": "power",
+   "strength": 1.0
+  },
+  {
+   "source": "sub_a",
+   "destination": "tower_b",
+   "dependency_type": "power",
+   "strength": 1.0
+  },
+  {
+   "source": "sub_b",
+   "destination": "hosp_a",
+   "dependency_type": "power",
+   "strength": 1.0
+  },
+  {
+   "source": "wtp",
+   "destination": "hosp_a",
+   "dependency_type": "water",
+   "strength": 1.0
+  },
+  {
+   "source": "wtp",
+   "destination": "hosp_b",
+   "dependency_type": "water",
+   "strength": 1.0
+  },
+  {
+   "source": "data_center",
+   "destination": "hosp_b",
+   "dependency_type": "digital",
+   "strength": 1.0
+  },
+  {
+   "source": "tower_a",
+   "destination": "erc",
+   "dependency_type": "comms",
+   "strength": 1.0,
+   "redundancy_group": "erc:comms"
+  },
+  {
+   "source": "tower_b",
+   "destination": "erc",
+   "dependency_type": "comms",
+   "strength": 1.0,
+   "redundancy_group": "erc:comms"
+  },
+  {
+   "source": "sub_a",
+   "destination": "traffic",
+   "dependency_type": "power",
+   "strength": 1.0
+  },
+  {
+   "source": "sub_b",
+   "destination": "data_center",
+   "dependency_type": "power",
+   "strength": 1.0
+  }
+ ],
+ "crews": [
+  {
+   "id": "crew_alpha",
+   "name": "Crew Alpha",
+   "specialization": "Electrical specialists",
+   "location": "North Depot",
+   "x": 3,
+   "y": 8,
+   "speed_kmh": 30,
+   "available": true,
+   "repair_capability": {
+    "electrical": 1.0
+   }
+  },
+  {
+   "id": "crew_beta",
+   "name": "Crew Beta",
+   "specialization": "Telecom specialists",
+   "location": "Tech Park Yard",
+   "x": 8,
+   "y": 9,
+   "speed_kmh": 35,
+   "available": true,
+   "repair_capability": {
+    "telecom": 1.0
+   }
+  },
+  {
+   "id": "crew_gamma",
+   "name": "Crew Gamma",
+   "specialization": "Water infrastructure specialists",
+   "location": "Reservoir Yard",
+   "x": 5,
+   "y": 6,
+   "speed_kmh": 28,
+   "available": true,
+   "repair_capability": {
+    "water": 1.0
+   }
+  },
+  {
+   "id": "crew_delta",
+   "name": "Crew Delta",
+   "specialization": "General emergency infrastructure specialists",
+   "location": "Central Station",
+   "x": 7,
+   "y": 5,
+   "speed_kmh": 40,
+   "available": true,
+   "repair_capability": {
+    "facility": 1.0,
+    "electrical": 1.5,
+    "telecom": 1.5,
+    "water": 1.5
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "substation-a",
+   "name": "Substation A outage",
+   "description": "A transformer fire cuts power to a pump, both cell towers and traffic control.",
+   "roots": [
+    "sub_a"
+   ]
+  },
+  {
+   "id": "data-center",
+   "name": "Data Center outage",
+   "description": "A cooling failure takes Hospital B’s digital systems with it.",
+   "roots": [
+    "data_center"
+   ]
+  },
+  {
+   "id": "dual-pump",
+   "name": "Double pump failure",
+   "description": "Either pump alone is survivable. Losing both starves the treatment plant.",
+   "roots": [
+    "pump_4",
+    "pump_5"
+   ]
+  },
+  {
+   "id": "blackout",
+   "name": "Citywide blackout",
+   "description": "Both substations trip at once. Watch every backup run down.",
+   "roots": [
+    "sub_a",
+    "sub_b"
+   ]
+  }
+ ]
+}
